@@ -5,6 +5,11 @@ on:
     branches:
       - skip-tract-set
   workflow_dispatch:
+    inputs:
+      test:
+        description: 'test'
+        required: false
+        type: string
 
 jobs:
   build:
@@ -29,5 +34,5 @@ jobs:
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: myprogram-binary
+          name: Orthanc
           path: build_output/Orthanc
