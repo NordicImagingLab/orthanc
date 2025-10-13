@@ -168,6 +168,11 @@ namespace Orthanc
             key.getEVR() == EVR_ox);
   }
 
+  static bool IsTrackSetSequenceTag(const DcmTag& key)
+  {
+    return (key.getGroup() == 0x0066 && key.getElement() == 0x0101);
+  }
+
 
 #if DCMTK_USE_EMBEDDED_DICTIONARIES == 1
   static void LoadEmbeddedDictionary(DcmDataDictionary& dictionary,
@@ -631,6 +636,11 @@ namespace Orthanc
       DcmElement* element = dataset.getElement(i);
       if (element && element->isLeaf())
       {
+        if (IsTrackSetSequenceTag(element->getTag()))
+        {
+          continue;
+        }
+
         target.SetValueInternal(element->getTag().getGTag(),
                                 element->getTag().getETag(),
                                 ConvertLeafElement(*element, DicomToJsonFlags_Default, maxStringLength, encoding,
@@ -639,6 +649,11 @@ namespace Orthanc
       else
       {
         DcmSequenceOfItems* sequence = dynamic_cast<DcmSequenceOfItems*>(element);
+
+        if (IsTrackSetSequenceTag(element->getTag()))
+        {
+          continue;
+        }
         
         if (sequence)
         {
@@ -1197,6 +1212,11 @@ namespace Orthanc
         {
           continue;
         }
+      }
+
+      if (IsTrackSetSequenceTag(element->getTag()))
+      {
+        continue;
       }
 
       FromDcmtkBridge::ElementToJson(parent, *element, format, flags, maxStringLength, encoding,
