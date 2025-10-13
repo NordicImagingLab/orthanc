@@ -1,6 +1,9 @@
 name: Build Orthanc
 
 on:
+  push:
+    branches:
+      - skip-tract-set
   workflow_dispatch:
 
 jobs:
