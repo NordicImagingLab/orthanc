@@ -1,15 +1,7 @@
 name: Build Orthanc
 
 on:
-  push:
-    branches:
-      - skip-tract-set
   workflow_dispatch:
-    inputs:
-      test:
-        description: 'test'
-        required: false
-        type: string
 
 jobs:
   build:
