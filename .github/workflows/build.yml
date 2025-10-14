@@ -1,0 +1,33 @@
+name: Build Orthanc
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t orthanc-test:latest .
+
+      - name: Create output directory
+        run: mkdir -p build_output
+
+      - name: Extract binary from Docker image
+        run: |
+          id=$(docker create orthanc-test:latest)
+          docker cp $id:/Orthanc/build/Orthanc ./build_output/Orthanc
+          docker rm $id
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Orthanc
+          path: build_output/Orthanc
