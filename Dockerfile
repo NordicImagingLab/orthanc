@@ -16,7 +16,3 @@ RUN mkdir build && cd build && cmake ../OrthancServer \
      -DSTATIC_BUILD=ON \
      -DALLOW_DOWNLOADS=ON && \
      make -j$(nproc)
-
-# FROM orthancteam/orthanc:25.8.1
-# 
-# COPY --from=build /Orthanc/build/Orthanc /usr/local/bin/
