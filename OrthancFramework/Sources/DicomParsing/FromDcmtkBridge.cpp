@@ -2718,7 +2718,7 @@ namespace Orthanc
         {
           throw OrthancException(ErrorCode_InternalError);
         }
-        else
+        else if (!IsTrackSetSequenceTag(element->getTag()))
         {
           if (!ApplyVisitorToElement(*element, visitor, parentTags, parentIndexes, encoding, hasCodeExtensions))
           {
